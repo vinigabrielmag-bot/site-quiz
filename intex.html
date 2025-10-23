@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="javaScript.js" defer></script>
+    
+    <title>QUIZ TESTE SOBRE DESENVOLVIMENTO WEB </title>
+
+</head>
+<body>
+    <!--
+      Estrutura principal do Quiz
+      - <main class="container">: cartão central que contém todo o quiz
+      - <section id="quiz">: área visível durante o questionário
+        - #question-container: contém o texto da pergunta (id="question")
+        - #answers: onde os botões de alternativa são inseridos dinamicamente via JS
+        - .controls: botão "Próxima" que avança para a próxima pergunta
+      - <section id="result">: área mostrada ao final com o resultado e botão de reiniciar
+    -->
+    <main class="container">
+        <h1>Quiz - Teste</h1>
+
+    <!-- Tela inicial: pede o nome do usuário antes de começar -->
+    <section id="start-screen">
+      <p>Digite seu nome para começar:</p>
+      <form id="start-form">
+        <input id="username" name="username" type="text" placeholder="Seu nome" autocomplete="name" required />
+        <!-- botão removido para forçar o Enter; o formulário exige preenchimento -->
+      </form>
+    </section>
+
+    <!-- Área do quiz: exibida enquanto o usuário responde perguntas -->
+    <section id="quiz" class="hidden">
+            <!-- Container da pergunta: o JS coloca o texto da pergunta em #question -->
+            <div id="question-container">
+                <p id="question">Carregando pergunta...</p>
+            </div>
+
+            <!--
+              Container de respostas`
+            -->
+            <div id="answers" role="list" aria-label="Alternativas">
+                <!-- botões de alternativa serão inseridos aqui pelo JS -->
+            </div>
+
+      <!--Espaço para mostrar feedback (acertou/errou e resposta correta) -->
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+
+            <!-- Controles (próxima pergunta). O botão começa desabilitado até o usuário responder -->
+            <div class="controls">
+                <button id="next-btn" disabled>Próxima</button>
+            </div>
+        </section>
+
+        <!--
+          Seção de resultado: escondida durante o quiz (classe .hidden)
+          Exibe a pontuação e oferece opção de reiniciar
+        -->
+    <section id="result" class="hidden">
+      <h2>Resultado</h2>
+      <p id="score-text"></p>
+      <!-- canvas para desenhar gráfico de desempenho -->
+      <canvas id="score-chart" width="400" height="200" aria-label="Gráfico de desempenho"></canvas>
+      <div style="margin-top:12px">
+        <button id="restart-btn">Reiniciar Quiz</button>
+      </div>
+    </section>
+    </main>
+</body>
+</html>
